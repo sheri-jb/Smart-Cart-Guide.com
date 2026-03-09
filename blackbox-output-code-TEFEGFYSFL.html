@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Deals - Everything You Need</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary: #232f3e; /* Amazon Dark Blue */
+            --accent: #ff9900;  /* Amazon Orange */
+            --light: #f3f3f3;
+            --text: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light);
+            color: var(--text);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .search-bar {
+            display: flex;
+            gap: 5px;
+        }
+
+        .search-bar input {
+            padding: 8px;
+            border-radius: 4px;
+            border: none;
+            width: 300px;
+        }
+
+        .search-bar button {
+            background-color: var(--accent);
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; }
+
+        /* Categories */
+        .categories {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .cat-btn {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .cat-btn:hover { background-color: var(--primary); color: white; }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover { transform: translateY(-5px); }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain; /* Keeps aspect ratio */
+            background-color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #B12704;
+            margin-bottom: 10px;
+        }
+
+        /* Size Selector */
+        .size-selector {
+            margin-bottom: 15px;
+        }
+        
+        .size-selector label {
+            font-size: 0.8rem;
+            color: #666;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .size-selector select {
+            width: 100%;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .buy-btn {
+            background-color: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .buy-btn:hover { background-color: #e68a00; }
+
+        /* Footer & Disclaimer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            font-size: 0.8rem;
+        }
+
+        .disclaimer {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            margin-top: 20px;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-flex">
+            <div class="logo">Global<span>Deals</span></div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products...">
+                <button>Search</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Everything You Need</h1>
+            <p>From Fashion to Tech, we have all sizes and styles.</p>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <div class="container">
+        <div class="categories">
+            <button class="cat-btn">Clothing</button>
+            <button class="cat-btn">Shoes</button>
+            <button class="cat-btn">Electronics</button>
+            <button class="cat-btn">Home & Kitchen</button>
+            <button class="cat-btn">Sports</button>
+        </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="container">
+        <h2>Featured Products</h2>
+        <div class="product-grid">
+
+            <!-- Product 1 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x300?text=Running+Shoes" alt="Shoes" class="product-img">
+                <h3 class="product-title">Men's Professional Running Shoes - Breathable Mesh</h3>
+                <div class="price">$49.99</div>
+                
+                <div class="size-selector">
+                    <label>Select Size:</label>
+                    <select>
+                        <option>Size 7</option>
+                        <option>Size 8</option>
+                        <option>Size 9</option>
+                        <option>Size 10</option>
+                        <option>Size 11</option>
+                    </select>
+                </div>
+
+                <!-- REPLACE '#' WITH YOUR AMAZON AFFILIATE LINK -->
+                <a href="#" class="buy-btn" target="_blank">Check Price on Amazon</a>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x300?text=Smart+Watch" alt="Watch" class="product-img">
+                <h3 class="product-title">Smart Watch Fitness Tracker with Heart Rate Monitor</h3>
+                <div class="price">$29.99</div>
+                
+                <div class="size-selector">
+                    <label>Select Color:</label>
+                    <select>
+                        <option>Black</option>
+                        <option>Blue</option>
+                        <option>Pink</option>
+                    </select>
+                </div>
+
+                <a href="#" class="buy-btn" target="_blank">Check Price on Amazon</a>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x300?text=Winter+Jacket" alt="Jacket" class="product-img">
+                <h3 class
